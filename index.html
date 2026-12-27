@@ -102,6 +102,9 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--creme);border-botto
 .sobre-txt p{max-width:56ch;color:var(--cinza);margin:14px 0}
 .assin{font-family:var(--ca);font-weight:600;font-size:46px;line-height:1;margin-top:8px}
 .circ{position:absolute;right:-6px;bottom:-26px;width:128px;height:128px;border-radius:50%;background:var(--amarelo);border:3px solid var(--preto);display:grid;place-items:center;text-align:center;padding:14px;font-weight:600;font-size:12.5px;line-height:1.25;transform:rotate(-12deg);text-transform:uppercase;letter-spacing:.04em}
+.assin-row{display:flex;align-items:center;gap:14px;margin-top:8px}
+.assin-row .assin{margin-top:0}
+.selo-brilho{width:76px;height:76px;flex:none;transform:rotate(-8deg)}
 .formado{display:inline-block;margin-top:10px;border:2.5px solid var(--preto);border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px;background:var(--creme2)}
 .preta{background:var(--preto);color:var(--creme2);padding:60px 0}
 .preta h3{font-family:var(--fr);font-weight:700;font-size:clamp(26px,3.4vw,36px);margin-bottom:30px}
@@ -159,8 +162,32 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--creme);border-botto
 .lista-marcas span{color:var(--amarelo);margin:0 8px}
 .selo2{position:absolute;right:4%;top:36px;width:116px;height:116px;animation:gira 24s linear infinite}
 
+/* cupons */
+#cupons{padding:84px 0;border-top:2.5px solid var(--preto)}
+#cupons h2.t{margin:6px 0 8px}
+.cup-sub{color:var(--cinza);max-width:56ch;margin-bottom:34px}
+.cup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cup{position:relative;display:flex;flex-direction:column;text-align:center;border:3px solid var(--preto);border-radius:22px;padding:24px 16px 20px;box-shadow:6px 6px 0 var(--preto);transition:transform .15s}
+.cup:nth-child(3n+1){background:var(--amarelo);transform:rotate(-1.2deg)}
+.cup:nth-child(3n+2){background:var(--creme2);transform:rotate(.8deg)}
+.cup:nth-child(3n){background:var(--verm);color:#fff;transform:rotate(-.6deg)}
+.cup:hover{transform:rotate(0) translateY(-3px)}
+.cup .cat{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.cup h3{font-family:var(--bs);font-weight:900;font-size:40px;line-height:1;text-transform:uppercase;margin:8px 0 6px}
+.cup p{font-size:14px;line-height:1.4;min-height:40px;margin-bottom:16px}
+.cup .cod{align-self:center;display:inline-flex;align-items:center;gap:8px;border:2.5px dashed currentColor;border-radius:12px;padding:9px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:14px;letter-spacing:.02em;background:transparent;color:inherit;cursor:pointer;margin-bottom:6px;word-break:break-all}
+.cup .cod:hover{background:rgba(255,255,255,.35)}
+.cup small.dica{display:block;font-size:12px;opacity:.75;margin-bottom:16px;min-height:16px}
+.cup .ir{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--preto);color:var(--creme2);border:2.5px solid var(--preto);border-radius:999px;padding:13px 18px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s}
+.cup .ir:hover{transform:translateY(-2px)}
+.cup.ok .dica{opacity:1;font-weight:600}
+@media (max-width:1000px){.cup-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cup-grid{grid-template-columns:1fr}.cup,.cup:nth-child(n){transform:none}}
+@media (prefers-reduced-motion:reduce){.cup,.cup:nth-child(n){transform:none}}
 /* contato */
-#contato .duv{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:70px 24px 54px;max-width:1180px;margin:0 auto}
+#contato .duv-t{max-width:1180px;margin:0 auto;padding:70px 24px 0}
+#contato .duv{padding-top:30px !important}
+#contato .duv{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px;padding:70px 24px 54px;max-width:1180px;margin:0 auto}
 #contato .duv article{border-top:4px solid var(--preto);padding-top:12px}
 #contato .duv h4{font-family:var(--fr);font-weight:700;font-size:18px;margin-bottom:6px}
 #contato .duv p{font-size:15px;color:var(--cinza)}
@@ -244,6 +271,7 @@ footer small{display:block;margin-top:6px;font-size:13px;color:#cfc7b4}
 <section id="sobre"></section>
 <section id="destaques"><div class="wrap" id="dest-in"></div></section>
 <section id="nichos"><div class="wrap" id="nichos-in"></div></section>
+<section id="cupons"><div class="wrap" id="cupons-in"></div></section>
 <section id="contato"></section>
 </main>
 <footer><div class="wrap"><a class="logo" href="#capa" id="logo2"></a><small id="rodape"></small></div></footer>
@@ -307,6 +335,7 @@ const DADOS = {
   nichos: [
     { nome: "beleza", apelidos: ["skincare", "cabelo", "body", "bodycare"], videos: [
       { titulo: "Storytelling para Neutrogena", formato: "storytelling", video: "midia/nichos/skincare/neutrogena_skincare_storytelling.mp4" },
+      { titulo: "Protetor solar para treino, Neutrogena Sun Fresh", formato: "review", video: "midia/nichos/fitness/neutrogena_fitness_protetor.mp4" },
       { titulo: "Problem/Solution para L'Oréal Magic Retouch", formato: "problem/solution", video: "midia/nichos/cabelo/loreal-magic-retouch_haircare_problemsolution.mp4" },
       { titulo: "Review para Pantene Diamond Glow", formato: "review", video: "midia/nichos/cabelo/pantene_cabelo_review.mp4" },
       { titulo: "Review para Elseve Óleo Extraordinário", formato: "review", video: "midia/nichos/cabelo/elseve_cabelo_review.mp4" },
@@ -332,10 +361,16 @@ const DADOS = {
     ]},
     { nome: "fitness", videos: [
       { titulo: "Unboxing e looks para ARM Fitness (produto recebido, conteúdo autoral)", formato: "unboxing", video: "midia/nichos/fitness/arm-fitness_fitness_unboxing.mp4" },
-      { titulo: "Protetor solar para treino, Neutrogena Sun Fresh", formato: "review", video: "midia/nichos/fitness/neutrogena_fitness_protetor.mp4" },
       { titulo: "Receita com Supercoffee Protein+ para Caffeine Army (conteúdo autoral)", formato: "receita", video: "midia/nichos/fitness/caffeine-army_fitness_receita.mp4" },
       { titulo: "Campanha Nestlé Vital (suplementação) + Méliuz", formato: "campanha", video: "midia/destaques/3.mp4" }
     ]}
+  ],
+  // Cupons e links de afiliada. href = link da loja. Para trocar, edite aqui
+  cupons: [
+    { marca: "Alva", cat: "skincare", frase: "Skincare e cuidados pessoais que eu uso e indico.", codigo: "ALVABYGRAZIGUIMARAES", href: "https://alvapersonalcare.com.br/discount/ALVABYGRAZIGUIMARAES" },
+    { marca: "Méliuz", cat: "cashback", frase: "Cashback nas compras online. Use meu código ao criar a conta.", codigo: "GRAZI", href: "https://meliuz.onelink.me/2657008059/prf6wy4o?deep_link_sub1=GRAZI&pid=meliuz_creator_club&c=graziellecarvalho" },
+    { marca: "C&A", cat: "moda", frase: "Moda para o dia a dia, com meu cupom na Minha C&A.", codigo: "bygraziguimaraes", href: "https://www.cea.com.br/minhacea/bygraziguimaraes?utm_source=mais&utm_medium=minhacea&utm_campaign=bygraziguimaraes" },
+    { marca: "ARM Fitness", cat: "fitness", frase: "Moda fitness para treinar com conforto.", codigo: "GRAZIARM", href: "https://www.armfitness.com.br/" }
   ],
   // Marcas que você já atendeu. logo é opcional (arquivo em midia/logos). alto é opcional (altura do logo em px, para logos empilhados)
   marcas: [
@@ -359,7 +394,13 @@ const DADOS = {
     { p: "Onde posso usar o conteúdo?", r: "Nos canais orgânicos da marca: redes sociais, site e e-commerce. Mídia paga e whitelisting são contratados à parte." },
     { p: "Por quanto tempo?", r: "O período de uso é definido na proposta, conforme os canais contratados. Extensões são negociadas separadamente." },
     { p: "Tem exclusividade?", r: "Pode ser contratada à parte, por categoria e período, conforme o escopo da parceria." },
-    { p: "Qual o prazo de entrega?", r: "Até 7 dias úteis após receber o produto e aprovar o roteiro, com uma rodada de ajustes inclusa." }
+    { p: "Qual o prazo de entrega?", r: "Até 7 dias úteis após receber o produto e aprovar o roteiro, com uma rodada de ajustes inclusa." },
+    { p: "Como funciona o processo?", r: "Você me passa o briefing e o produto. Eu envio o roteiro com opções de gancho e CTA, você aprova, eu gravo, edito e entrego o vídeo pronto." },
+    { p: "Quantos ajustes estão inclusos?", r: "Uma rodada de ajustes na edição. Como o roteiro é aprovado antes de gravar, quase nunca precisa." },
+    { p: "Em que formato recebo os vídeos?", r: "Vertical 9:16, em .mp4, com legenda e som tratado, prontos para publicar ou usar em anúncio." },
+    { p: "Preciso enviar o produto?", r: "Sim, para eu gravar com uso real. O prazo de entrega conta a partir do dia em que o produto chega e o roteiro é aprovado." },
+    { p: "Como funciona o pagamento?", r: "Forma de pagamento e prazo ficam definidos na proposta, de acordo com o escopo." },
+    { p: "Você emite nota fiscal?", r: "Sim, emito nota fiscal de serviço para a sua empresa." }
   ]
 };
 
@@ -381,10 +422,10 @@ if (D.umami) { const s = document.createElement("script"); s.src = "https://clou
 
 /* menu e rodapé */
 const nomeCaps = esc(D.nome);
-$("#logo").innerHTML = `${nomeCaps} <b>✸</b>`;
-$("#logo2").innerHTML = `${nomeCaps} <b>✸</b>`;
+$("#logo").innerHTML = `${nomeCaps} <b>✨</b>`;
+$("#logo2").innerHTML = `${nomeCaps} <b>✨</b>`;
 $("#rodape").textContent = "UGC creator · aluno da Rafa Chagas";
-const links = [["Sobre mim","#sobre"],["Destaques","#destaques"],["Nichos","#nichos"],["Contato","#contato"]];
+const links = [["Sobre mim","#sobre"],["Destaques","#destaques"],["Nichos","#nichos"],["Cupons","#cupons"],["Contato","#contato"]];
 $("#menu").innerHTML = links.map(l=>`<li><a href="${l[1]}">${l[0]}</a></li>`).join("") + `<li class="mob"><a href="#contato">Bora trabalhar →</a></li>`;
 const bg = $("#burger"), mn = $("#menu");
 bg.onclick = () => { const on = mn.classList.toggle("on"); bg.setAttribute("aria-expanded", on); };
@@ -404,7 +445,6 @@ $("#capa-in").innerHTML = `
     <p class="k">UGC creator</p>
     <div class="nome-wrap">
       <h1 class="nome">${D.nome.split(" ").map(p=>`<span>${esc(p)}</span>`).join("")}</h1>
-      <div class="selo" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="c1" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs><circle cx="80" cy="80" r="78" fill="#E5482A" stroke="#151515" stroke-width="3"/><text font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="19" letter-spacing="2.2" fill="#FBF6EA"><textPath href="#c1">BRILHO ✸ ALUNO RAFA CHAGAS ✸ </textPath></text><text x="80" y="96" text-anchor="middle" font-size="44" fill="#F2B416">✸</text></svg></div>
     </div>
     <svg class="brush" viewBox="0 0 400 26" aria-hidden="true"><path d="M6 16C70 4 130 24 210 13S340 7 394 15" stroke="#E5482A" stroke-width="11" stroke-linecap="round" fill="none"/></svg>
     <p class="nichos-l">UGC creator de ${esc(D.nichosResumo)}</p>
@@ -428,7 +468,7 @@ $("#capa-in").innerHTML = `
 
 /* ---------- FAIXA DE MARCAS ---------- */
 (function(){
-  const item = m => `<span class="chip">${m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy"${m.alto?` style="height:${m.alto}px"`:""} onerror="this.parentNode.textContent='${esc(m.nome).replace(/'/g,"\\'")}'">`:esc(m.nome)}</span><span class="sep" aria-hidden="true">✸</span>`;
+  const item = m => `<span class="chip">${m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy"${m.alto?` style="height:${m.alto}px"`:""} onerror="this.parentNode.textContent='${esc(m.nome).replace(/'/g,"\\'")}'">`:esc(m.nome)}</span><span class="sep" aria-hidden="true">✨</span>`;
   const um = D.marcas.map(item).join("");
   $("#faixa").innerHTML = `<div class="trk">${um}${um}</div>`;
 })();
@@ -445,15 +485,14 @@ $("#sobre").innerHTML = `
       <div class="faixa-v" aria-hidden="true"></div>
       <svg class="coroa" viewBox="0 0 80 50" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 44L12 12L28 30L40 6L52 30L68 12L74 44Z"/><circle cx="12" cy="9" r="3"/><circle cx="40" cy="3" r="3"/><circle cx="68" cy="9" r="3"/></svg>
       <div class="ph-img" id="sobre-img"></div>
-      <div class="circ" aria-hidden="true">aluno da Rafa Chagas · formado no método ✸</div>
     </div>
     <div class="sobre-txt">
       <p class="eyebrow">Sobre mim</p>
       <h2 class="t">Conteúdo com estratégia. Vídeo com <span class="hand">alma.</span></h2>
       <svg viewBox="0 0 240 16" width="190" aria-hidden="true" style="margin:2px 0 0 150px"><path d="M4 10C40 2 70 14 110 7S190 4 236 9" stroke="#E5482A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
       ${D.sobreTexto.map(t=>`<p>${esc(t)}</p>`).join("")}
-      <p class="assin">${esc(primeiro)}</p>
-      <span class="formado">Formado no Método Profissão do Futuro · aluno da Rafa Chagas</span>
+      <div class="assin-row"><p class="assin">Grazi</p>
+        <svg class="selo-brilho" viewBox="0 0 160 160" role="img" aria-label="Brilho, aluno Rafa Chagas"><defs><path id="c3" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle cx="80" cy="80" r="77" fill="#FBF6EA" stroke="#E5482A" stroke-width="4"/><circle cx="80" cy="80" r="41" fill="none" stroke="#E5482A" stroke-width="2"/><text font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="19" fill="#E5482A"><textPath href="#c3" textLength="352" lengthAdjust="spacing">BRILHO ✦ ALUNO RAFA CHAGAS ✦ </textPath></text><polygon points="80,62 84,76 98,80 84,84 80,98 76,84 62,80 76,76" fill="#E5482A"/></svg></div>
     </div>
   </div>
   <div class="preta"><div class="wrap">
@@ -554,9 +593,46 @@ abrirNicho(0);
   if (i > -1) { abrirNicho(i); setTimeout(() => $("#nichos").scrollIntoView({behavior: reduz?"auto":"smooth"}), 250); }
 })();
 
+/* ---------- MEUS CUPONS ---------- */
+(function(){
+  const lista = D.cupons || [];
+  const box = $("#cupons-in");
+  if (!lista.length) { $("#cupons").remove(); return; }
+  box.innerHTML = `
+    <p class="eyebrow">Para quem me segue</p>
+    <h2 class="t">Meus <span class="hand">cupons</span></h2>
+    <p class="cup-sub">Toque no código para copiar. O botão copia e já te leva para a loja.</p>
+    <div class="cup-grid">${lista.map((c,i)=>`
+      <article class="cup" data-i="${i}">
+        <span class="cat">${esc(c.cat)}</span>
+        <h3>${esc(c.marca)}</h3>
+        <p>${esc(c.frase)}</p>
+        <button class="cod" type="button" aria-label="Copiar o código ${esc(c.codigo)}">${esc(c.codigo)} <span aria-hidden="true">⧉</span></button>
+        <small class="dica" aria-live="polite">toque no código para copiar</small>
+        <a class="ir" href="${esc(c.href)}" target="_blank" rel="noopener sponsored">copiar e ir pra loja ↗</a>
+      </article>`).join("")}</div>
+    <p class="cup-sub" style="margin:26px 0 0;font-size:13px">Alguns links são de afiliada: se você comprar por eles, eu posso receber uma comissão, sem custo extra para você.</p>`;
+  async function copiar(txt){
+    try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
+    try { const t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch(e){ return false; }
+  }
+  function aviso(card, ok){
+    const d = card.querySelector(".dica"); card.classList.add("ok");
+    d.textContent = ok ? "código copiado ✨" : "não deu para copiar, selecione o código";
+    clearTimeout(card._t); card._t = setTimeout(()=>{ card.classList.remove("ok"); d.textContent = "toque no código para copiar"; }, 2600);
+  }
+  box.addEventListener("click", async e => {
+    const card = e.target.closest(".cup"); if (!card) return;
+    const c = lista[card.dataset.i];
+    if (e.target.closest(".cod")) { aviso(card, await copiar(c.codigo)); }
+    else if (e.target.closest(".ir")) { copiar(c.codigo).then(ok => aviso(card, ok)); }
+  });
+})();
+
 /* ---------- CONTATO ---------- */
 function burst(n, r1, r2, c){ let p = []; for (let i=0;i<n*2;i++){ const r = i%2 ? r2 : r1, a = Math.PI*i/n; p.push((c+r*Math.cos(a)).toFixed(1)+","+(c+r*Math.sin(a)).toFixed(1)); } return p.join(" "); }
 $("#contato").innerHTML = `
+  <div class="duv-t"><p class="eyebrow">Antes de fechar</p><h2 class="t">Perguntas <span class="hand">frequentes</span></h2></div>
   <div class="duv">${D.duvidas.map(d=>`<article><h4>${esc(d.p)}</h4><p>${esc(d.r)}</p></article>`).join("")}</div>
   <div class="amarela"><div class="wrap">
     <div>
