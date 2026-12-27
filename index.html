@@ -166,7 +166,10 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--creme);border-botto
 #cupons{padding:84px 0;border-top:2.5px solid var(--preto)}
 #cupons h2.t{margin:6px 0 8px}
 .cup-sub{color:var(--cinza);max-width:56ch;margin-bottom:34px}
-.cup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cup-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.cup-grid .cup{flex:0 0 calc((100% - 66px)/4)}
+.cup .cod.sem{cursor:default;border-style:dotted}
+.cup .cod.sem:hover{background:transparent}
 .cup{position:relative;display:flex;flex-direction:column;text-align:center;border:3px solid var(--preto);border-radius:22px;padding:24px 16px 20px;box-shadow:6px 6px 0 var(--preto);transition:transform .15s}
 .cup:nth-child(3n+1){background:var(--amarelo);transform:rotate(-1.2deg)}
 .cup:nth-child(3n+2){background:var(--creme2);transform:rotate(.8deg)}
@@ -181,8 +184,8 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--creme);border-botto
 .cup .ir{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--preto);color:var(--creme2);border:2.5px solid var(--preto);border-radius:999px;padding:13px 18px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s}
 .cup .ir:hover{transform:translateY(-2px)}
 .cup.ok .dica{opacity:1;font-weight:600}
-@media (max-width:1000px){.cup-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.cup-grid{grid-template-columns:1fr}.cup,.cup:nth-child(n){transform:none}}
+@media (max-width:1000px){.cup-grid .cup{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:560px){.cup-grid .cup{flex-basis:100%}.cup,.cup:nth-child(n){transform:none}}
 @media (prefers-reduced-motion:reduce){.cup,.cup:nth-child(n){transform:none}}
 /* contato */
 #contato .duv-t{max-width:1180px;margin:0 auto;padding:70px 24px 0}
@@ -370,7 +373,8 @@ const DADOS = {
     { marca: "Alva", cat: "skincare", frase: "Skincare e cuidados pessoais que eu uso e indico.", codigo: "ALVABYGRAZIGUIMARAES", href: "https://alvapersonalcare.com.br/discount/ALVABYGRAZIGUIMARAES" },
     { marca: "Méliuz", cat: "cashback", frase: "Cashback nas compras online. Use meu código ao criar a conta.", codigo: "GRAZI", href: "https://meliuz.onelink.me/2657008059/prf6wy4o?deep_link_sub1=GRAZI&pid=meliuz_creator_club&c=graziellecarvalho" },
     { marca: "C&A", cat: "moda", frase: "Moda para o dia a dia, com meu cupom na Minha C&A.", codigo: "bygraziguimaraes", href: "https://www.cea.com.br/minhacea/bygraziguimaraes?utm_source=mais&utm_medium=minhacea&utm_campaign=bygraziguimaraes" },
-    { marca: "ARM Fitness", cat: "fitness", frase: "Moda fitness para treinar com conforto.", codigo: "GRAZIARM", href: "https://www.armfitness.com.br/" }
+    { marca: "ARM Fitness", cat: "fitness", frase: "Moda fitness para treinar com conforto.", codigo: "GRAZIARM", href: "https://www.armfitness.com.br/" },
+    { marca: "Natura", cat: "beleza", frase: "Perfumaria e cuidados pessoais. Compre pelo meu link.", codigo: "", href: "https://short.natura.com/bygraziguimaraes" }
   ],
   // Marcas que você já atendeu. logo é opcional (arquivo em midia/logos). alto é opcional (altura do logo em px, para logos empilhados)
   marcas: [
@@ -601,15 +605,16 @@ abrirNicho(0);
   box.innerHTML = `
     <p class="eyebrow">Para quem me segue</p>
     <h2 class="t">Meus <span class="hand">cupons</span></h2>
-    <p class="cup-sub">Toque no código para copiar. O botão copia e já te leva para a loja.</p>
+    <p class="cup-sub">Toque no código para copiar. O botão copia o cupom e já te leva para a loja.</p>
     <div class="cup-grid">${lista.map((c,i)=>`
       <article class="cup" data-i="${i}">
         <span class="cat">${esc(c.cat)}</span>
         <h3>${esc(c.marca)}</h3>
         <p>${esc(c.frase)}</p>
-        <button class="cod" type="button" aria-label="Copiar o código ${esc(c.codigo)}">${esc(c.codigo)} <span aria-hidden="true">⧉</span></button>
-        <small class="dica" aria-live="polite">toque no código para copiar</small>
-        <a class="ir" href="${esc(c.href)}" target="_blank" rel="noopener sponsored">copiar e ir pra loja ↗</a>
+        ${c.codigo ? `<button class="cod" type="button" aria-label="Copiar o código ${esc(c.codigo)}">${esc(c.codigo)} <span aria-hidden="true">⧉</span></button>
+        <small class="dica" aria-live="polite">toque no código para copiar</small>` : `<span class="cod sem">link exclusivo</span>
+        <small class="dica">compre por este link</small>`}
+        <a class="ir" href="${esc(c.href)}" target="_blank" rel="noopener sponsored">${c.codigo ? "copiar e ir pra loja" : "ir pra loja"} ↗</a>
       </article>`).join("")}</div>
     <p class="cup-sub" style="margin:26px 0 0;font-size:13px">Alguns links são de afiliada: se você comprar por eles, eu posso receber uma comissão, sem custo extra para você.</p>`;
   async function copiar(txt){
@@ -625,7 +630,7 @@ abrirNicho(0);
     const card = e.target.closest(".cup"); if (!card) return;
     const c = lista[card.dataset.i];
     if (e.target.closest(".cod")) { aviso(card, await copiar(c.codigo)); }
-    else if (e.target.closest(".ir")) { copiar(c.codigo).then(ok => aviso(card, ok)); }
+    else if (e.target.closest(".ir") && c.codigo) { copiar(c.codigo).then(ok => aviso(card, ok)); }
   });
 })();
 
