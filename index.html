@@ -8,8 +8,8 @@
 <meta property="og:title" content="Grazielle Guimarães · portfólio UGC">
 <meta property="og:description" content="Crio vídeos que soam como indicação de amiga e são roteirizados para prender nos primeiros segundos e levar até a compra.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bygraziguimaraes.github.io/">
-<meta property="og:image" content="https://bygraziguimaraes.github.io/midia/capa.jpg">
+<meta property="og:url" content="https://www.bygraziguimaraes.com.br/">
+<meta property="og:image" content="https://www.bygraziguimaraes.com.br/midia/capa.jpg">
 <meta name="theme-color" content="#F6EEDC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,7 +297,7 @@ const DADOS = {
   // Cidade
   cidade: "Belo Horizonte",
   // Endereço do site (usado na prévia do WhatsApp, que fica no topo do HTML)
-  site: "https://bygraziguimaraes.github.io/",
+  site: "https://www.bygraziguimaraes.com.br/",
   // Endereço do formulário no Formspree. Vazio = o formulário não aparece
   formspree: "",
   // ID do site no Umami. Vazio = nenhuma métrica é carregada
@@ -428,7 +428,7 @@ if (D.umami) { const s = document.createElement("script"); s.src = "https://clou
 const nomeCaps = esc(D.nome);
 $("#logo").innerHTML = `${nomeCaps} <b>✨</b>`;
 $("#logo2").innerHTML = `${nomeCaps} <b>✨</b>`;
-$("#rodape").textContent = "UGC creator · aluno da Rafa Chagas";
+$("#rodape").textContent = "UGC creator · Belo Horizonte";
 const links = [["Sobre mim","#sobre"],["Destaques","#destaques"],["Nichos","#nichos"],["Cupons","#cupons"],["Contato","#contato"]];
 $("#menu").innerHTML = links.map(l=>`<li><a href="${l[1]}">${l[0]}</a></li>`).join("") + `<li class="mob"><a href="#contato">Bora trabalhar →</a></li>`;
 const bg = $("#burger"), mn = $("#menu");
